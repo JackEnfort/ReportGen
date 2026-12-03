@@ -356,7 +356,7 @@ function renderAwaitingPages() {
         <div class="report-title-layout">
           <img class="report-main-logo" src="${ENFORT_MAIN_LOGO_DATA_URI}" alt="Enfort">
           <div class="report-title-content">
-            <span class="report-kicker">Home Energy Assessment</span>
+            <span class="report-kicker">HOME ENERGY &amp; COMFORT ASSESSMENT</span>
             <h1>Awaiting Home Assessment</h1>
             <p class="report-title-lede">
               <span>Upload the Magicplan survey and RapidRate™ Whole of Home data to build this report.</span>
@@ -454,14 +454,14 @@ function renderStaticA4Report() {
         <div class="report-title-layout">
           <img class="report-main-logo" src="${ENFORT_MAIN_LOGO_DATA_URI}" alt="Enfort">
           <div class="report-title-content">
-            <span class="report-kicker">Home Energy Assessment</span>
+            <span class="report-kicker">HOME ENERGY &amp; COMFORT ASSESSMENT</span>
             <h1 class="report-address">${escapeHtml(address)}</h1>
             <p class="report-title-lede">
               <span><strong>Assessment date</strong> ${escapeHtml(assessDate)}</span>
               <span><strong>Assessor</strong> ${escapeHtml(assessor)}</span>
               <span><strong>House area</strong> ${escapeHtml(areaVal)}</span>
             </p>
-            <p class="report-source-note">RapidRate™ report based on Magicplan survey inputs and RapidRate™ Whole of Home data.</p>
+            <p class="report-source-note">Results shown are estimates based on Magicplan survey inputs and RapidRate™ Whole of Home calculations.</p>
           </div>
         </div>
       </div>

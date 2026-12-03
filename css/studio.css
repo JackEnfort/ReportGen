@@ -713,10 +713,10 @@
 
     .report-title-content {
       display: flex;
-      flex: 1 0 auto;
+      flex: 1 1 0%;
       min-width: 0;
       flex-direction: column;
-      align-items: flex-start;
+      align-items: stretch;
     }
 
     .report-main-logo {
@@ -728,11 +728,14 @@
 
     .report-kicker {
       font-family: var(--font-label);
-      font-size: 8.5pt;
+      font-size: 17pt;
       font-weight: 600;
-      letter-spacing: 0.09em;
+      letter-spacing: 0.03em;
+      line-height: 1.1;
       text-transform: uppercase;
       color: var(--on-navy-brass);
+      display: block;
+      max-width: 100%;
     }
 
     .report-title-band h1 {
@@ -746,11 +749,13 @@
     }
 
     .report-title-band h1.report-address {
-      font-size: 18pt;
+      font-size: 10.5pt;
       line-height: 1.2;
+      margin-top: 1mm;
     }
 
     .report-title-lede {
+      width: 100%;
       font-size: 9pt;
       line-height: 1.35;
       color: var(--on-navy-muted);
@@ -766,6 +771,8 @@
     }
 
     .report-source-note {
+      width: 100%;
+      max-width: 100%;
       margin: 2.5mm 0 0;
       color: var(--on-navy-muted);
       font-size: 8.5pt;

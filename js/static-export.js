@@ -69,14 +69,14 @@ function buildStandaloneStaticHtml() {
     }
     .report-title-band { background-color: var(--primary); color: var(--on-primary); padding: 5mm 12mm 4mm; border-bottom: var(--brass-rule-thick); }
     .report-title-layout { display: flex; justify-content: space-between; align-items: center; gap: 8mm; }
-    .report-title-content { display: flex; flex: 1; min-width: 0; flex-direction: column; align-items: flex-start; }
+    .report-title-content { display: flex; flex: 1 1 0%; min-width: 0; flex-direction: column; align-items: stretch; }
     .report-main-logo { display: block; flex: 0 0 auto; width: 45mm; height: auto; }
-    .report-kicker { font-family: var(--font-label); font-size: 8.5pt; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--on-navy-brass); }
+    .report-kicker { font-family: var(--font-label); font-size: 17pt; font-weight: 600; letter-spacing: 0.03em; line-height: 1.1; text-transform: uppercase; color: var(--on-navy-brass); display: block; max-width: 100%; }
     .report-title-band h1 { font-family: var(--font-headline); font-weight: 400; font-size: 25pt; line-height: 1.12; letter-spacing: -0.01em; color: var(--on-primary); margin: 0 0 2mm; }
-    .report-title-band h1.report-address { font-size: 18pt; line-height: 1.2; }
-    .report-title-lede { font-size: 9pt; line-height: 1.35; color: var(--on-navy-muted); margin: 0; display: flex; flex-wrap: wrap; gap: 2.5mm 6mm; }
+    .report-title-band h1.report-address { font-size: 10.5pt; line-height: 1.2; margin-top: 1mm; }
+    .report-title-lede { width: 100%; font-size: 9pt; line-height: 1.35; color: var(--on-navy-muted); margin: 0; display: flex; flex-wrap: wrap; gap: 2.5mm 6mm; }
     .report-title-lede strong { color: var(--on-navy-brass); font-weight: 600; }
-    .report-source-note { margin: 2.5mm 0 0; color: var(--on-navy-muted); font-size: 8.5pt; line-height: 1.25; }
+    .report-source-note { width: 100%; max-width: 100%; margin: 2.5mm 0 0; color: var(--on-navy-muted); font-size: 8.5pt; line-height: 1.25; }
     .rating-hero { display: block; margin-top: 4mm; padding: 2mm 6mm 1.5mm; background-color: var(--surface-container-low); border-bottom: 1px solid var(--report-rule); }
     .rating-summary-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 5mm; }
     .rating-home-chart.current-home { --home-accent: var(--baseline-coral); }
