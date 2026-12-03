@@ -13,7 +13,7 @@ function buildCurrentRatingSummaryHtml(baseline, upgraded, average) {
     var context = isUpgraded ? `<div class="rating-home-context">${escapeHtml(appState.copy.upgradedHomeContext)}</div>` : ``;
     return `<div class="rating-current-summary ${home}">
       ${context}
-      <div class="rating-current-value ${valueClass}">${hasRating ? rating.toFixed(1) : `—`}<span>★</span></div>
+      <div class="rating-current-value ${valueClass}">${hasRating ? rating.toFixed(1) : `—`}<span>Star</span></div>
       <div class="rating-current-label ${home}">${summaryLabel}</div>
       <div class="rating-quality-status">${status}</div>
     </div>`;

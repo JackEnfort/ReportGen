@@ -90,16 +90,17 @@ function formatNumber(n, decimals) {
    STATIC INLINE VECTOR SVG BUILDERS
    ============================================================ */
 var STAR_RATING_BANDS = [
-  { label: `Below average`, className: `below-average`, start: 0, end: 2 },
-  { label: `Average`, className: `average`, start: 2, end: 4 },
-  { label: `Above average`, className: `above-average`, start: 4, end: 6 },
-  { label: `Very good`, className: `very-good`, start: 6, end: 8 },
-  { label: `Excellent`, className: `excellent`, start: 8, end: 10 }
+  { label: `Below average`, className: `below-average`, start: 0, end: 3 },
+  { label: `Average`, className: `average`, start: 3, end: 3.6 },
+  { label: `Above average`, className: `above-average`, start: 3.6, end: 5.1 },
+  { label: `Excellent`, className: `excellent`, start: 5.1, end: 7 },
+  { label: `Well above average`, className: `well-above-average`, start: 7, end: 10 }
 ];
 
 function getStarRatingBand(stars) {
   var rating = Number(stars);
   if (!isFinite(rating)) return null;
+  rating = Math.round(rating * 10) / 10;
 
   for (var i = 0; i < STAR_RATING_BANDS.length; i++) {
     var band = STAR_RATING_BANDS[i];
@@ -176,7 +177,7 @@ function buildComfortMeterHtml(title, rating, season) {
     ? `has moderate ${season}-weather comfort`
     : `is ${rating.label.charAt(0).toLowerCase()}${rating.label.slice(1)}`;
 
-  return `<div class="comfort-meter">
+  return `<div class="comfort-meter comfort-meter-${season}">
     <div class="comfort-meter-heading"><span>${title} weather comfort</span><strong>${rating.bars}/5</strong></div>
     <div class="comfort-meter-chart">${svg}</div>
     <p class="comfort-current-summary">At ${rating.bars}/5, this home ${summary}.</p>
@@ -240,11 +241,9 @@ function buildAnnualComfortHtml(currentComfort, upgradedComfort) {
 function buildComfortHomePanelHtml(comfort, home) {
   var isUpgraded = home === `upgraded`;
   var title = isUpgraded ? `Upgraded Home` : `Current Home`;
-  var source = isUpgraded ? (appState.upgraded ? `Upgraded Home Variation` : `Upgraded Home required`) : `Current Home`;
   var panel = `<section class="comfort-home-panel ${isUpgraded ? `upgraded-home` : `current-home`}">
     <div class="comfort-home-heading">
       <h3>${title}</h3>
-      <span>${source}</span>
     </div>`;
 
   if (!comfort) {

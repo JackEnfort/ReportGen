@@ -83,7 +83,7 @@ function buildStandaloneStaticHtml() {
     .rating-home-chart.upgraded-home { --home-accent: var(--efficiency-teal); }
     .rating-home-context { position: absolute; top: 0; left: 0; width: 36mm; max-width: 48%; padding: 1mm 2mm; border: 1px solid #d5d9dc; border-radius: 2mm; background-color: #f2f3f4; color: #515960; font-family: var(--font-body); font-size: 7pt; font-weight: 600; line-height: 1.2; text-align: left; z-index: 1; }
     .rating-current-summary.upgraded-home, .rating-home-chart.upgraded-home { position: relative; }
-    .rating-current-summary.upgraded-home::before, .rating-home-chart.upgraded-home::before { content: ""; position: absolute; top: 0; bottom: 0; left: -2.5mm; width: 1.5px; background-color: var(--report-rule); }
+    .rating-current-summary.upgraded-home::before, .rating-home-chart.upgraded-home::before { content: ""; position: absolute; top: 0; bottom: 0; left: -2.5mm; width: 2px; background-color: var(--report-rule); }
     .rating-hero-footer { grid-column: 1 / -1; display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 1mm 3mm; margin-top: 0.5mm; text-align: center; }
     .rating-legend { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 0.5mm 2.5mm; color: var(--on-surface-variant); font-size: 7pt; line-height: 1.15; }
     .rating-legend span { display: inline-flex; align-items: center; gap: 1mm; white-space: nowrap; }
@@ -95,7 +95,7 @@ function buildStandaloneStaticHtml() {
     .rating-current-summary.upgraded-home { align-items: flex-end; text-align: right; }
     .rating-current-summary { padding-inline: 5.5%; }
     .rating-current-value { font-family: var(--font-headline); font-size: 27pt; line-height: 1; color: var(--baseline-coral); font-variant-numeric: tabular-nums lining-nums; }
-    .rating-current-value span { margin-left: 1mm; font-size: 19pt; }
+    .rating-current-value span { margin-left: 1mm; font-family: var(--font-body); font-size: 9pt; font-weight: 600; }
     .rating-upgraded-value { color: var(--efficiency-teal); }
     .rating-current-label { margin-top: 0.7mm; font-family: var(--font-label); font-size: 8.2pt; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--baseline-coral); }
     .rating-current-label.upgraded-home { color: var(--efficiency-teal); }
@@ -125,13 +125,14 @@ function buildStandaloneStaticHtml() {
     .comfort-comparison-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2mm; }
     .comfort-home-panel { --home-accent: var(--baseline-coral); display: flex; flex-direction: column; gap: 1mm; min-width: 0; padding: 1mm 0.5mm; border-top: 0; background-color: var(--surface-container-low); }
     .comfort-home-panel.upgraded-home { --home-accent: var(--efficiency-teal); position: relative; }
-    .comfort-home-panel.upgraded-home::before { content: ""; position: absolute; top: 0; bottom: 0; left: -1.1mm; width: 1.5px; background-color: var(--report-rule); }
-    .comfort-home-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 1mm; padding-bottom: 0; border-bottom: 0; }
-    .comfort-home-heading h3 { margin: 0; color: var(--home-accent); font-family: var(--font-body); font-size: 9pt; font-weight: 700; text-transform: uppercase; }
-    .comfort-home-heading span { color: var(--on-surface-variant); font-family: var(--font-label); font-size: 6.8pt; font-weight: 600; text-transform: uppercase; white-space: nowrap; }
+    .comfort-home-panel.upgraded-home::before { content: ""; position: absolute; top: 0; bottom: 0; left: -1.1mm; width: 2px; background-color: var(--report-rule); }
+    .comfort-home-heading { display: flex; justify-content: flex-start; align-items: center; gap: 1mm; min-height: 6mm; padding: 0.8mm 1.4mm; border-left: 2px solid var(--home-accent); border-bottom: 1px solid var(--report-rule); background-color: var(--background); }
+    .comfort-home-heading h3 { margin: 0; color: var(--home-accent); font-family: var(--font-headline); font-size: 10.5pt; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; }
     .comfort-meter-list { display: flex; flex-direction: column; gap: 1.5mm; }
     .comfort-meter { min-width: 0; padding-bottom: 0; border-bottom: 0; }
-    .comfort-meter-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 1mm; color: var(--home-accent); font-family: var(--font-body); font-size: 8pt; font-weight: 700; text-transform: uppercase; }
+    .comfort-meter-heading { display: flex; justify-content: space-between; align-items: center; gap: 1mm; color: var(--home-accent); font-family: var(--font-body); font-size: 8pt; font-weight: 700; text-transform: uppercase; }
+    .comfort-meter-heading span { display: inline-flex; align-items: center; gap: 1mm; }
+    .comfort-meter-heading span::before { content: ""; display: inline-block; width: 1.6mm; height: 1.6mm; flex: 0 0 auto; border-radius: 50%; background-color: var(--home-accent); }
     .comfort-meter-heading strong { font-size: 9pt; font-variant-numeric: tabular-nums; }
     .comfort-meter-chart svg { display: block; width: 100%; height: auto; }
     .comfort-current-summary { margin: 0; color: var(--on-surface); font-family: var(--font-body); font-size: 7.3pt; font-weight: 600; line-height: 1.2; }
