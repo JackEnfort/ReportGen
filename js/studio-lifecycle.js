@@ -18,6 +18,7 @@ function resetStudio(btn) {
     assessor: ``,
     assessmentDate: ``,
     climateZone: 6,
+    dwellingTypeFallback: `house`,
     elecRateCents: 34.0,
     gasRateCents: 4.2,
     fitRateCents: 5.0,

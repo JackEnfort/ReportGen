@@ -629,6 +629,30 @@
       gap: var(--space-xs);
     }
 
+    .zoom-step-button {
+      min-width: 2rem;
+      padding-inline: 0.4rem;
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .zoom-slider {
+      width: 180px;
+      min-width: 110px;
+      max-width: 30vw;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .zoom-percent {
+      min-width: 3.2rem;
+      color: var(--on-surface);
+      font-size: 0.8rem;
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      text-align: right;
+    }
+
     .preview-canvas {
       padding: var(--space-xl) var(--space-lg);
       overflow-x: auto;

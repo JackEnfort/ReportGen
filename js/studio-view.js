@@ -167,12 +167,19 @@ function syncInputsFromState() {
   var appearance = normalizeAppearanceSettings(appState.settings);
   var versionCode = document.getElementById(`studio-version-code`);
   if (versionCode) versionCode.textContent = EDITOR_VERSION_CODE;
+  var previewZoomPercent = Math.round((Number(appState.settings.previewZoom) || 0.82) * 100);
+  previewZoomPercent = Math.max(50, Math.min(120, previewZoomPercent));
+  var previewZoomSlider = document.getElementById(`fld-preview-zoom`);
+  if (previewZoomSlider) previewZoomSlider.value = String(previewZoomPercent);
+  var previewZoomOutput = document.getElementById(`preview-zoom-value`);
+  if (previewZoomOutput) previewZoomOutput.textContent = `${previewZoomPercent}%`;
   var map = {
     'fld-address': appState.settings.address,
     'fld-client': appState.settings.clientName,
     'fld-assessor': appState.settings.assessor,
     'fld-date': appState.settings.assessmentDate,
     'fld-climate': String(appState.settings.climateZone),
+    'fld-dwelling-type-fallback': appState.settings.dwellingTypeFallback,
     'fld-elec-rate': String(appState.settings.elecRateCents),
     'fld-gas-rate': String(appState.settings.gasRateCents),
     'fld-fit-rate': String(appState.settings.fitRateCents),

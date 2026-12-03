@@ -139,16 +139,31 @@ function updateCopy(key, val) {
   persistState();
 }
 
-function setPreviewZoom(scale) {
-  appState.settings.previewZoom = scale;
+function setPreviewZoom(scale, shouldPersist) {
+  var zoomPercent = Math.round(Number(scale) * 100);
+  if (!isFinite(zoomPercent)) zoomPercent = 82;
+  zoomPercent = Math.max(50, Math.min(120, zoomPercent));
+  appState.settings.previewZoom = zoomPercent / 100;
   applyPreviewZoom();
-  persistState();
+  if (shouldPersist !== false) persistState();
+}
+
+function adjustPreviewZoom(stepPercent) {
+  var currentZoom = Math.round((Number(appState.settings.previewZoom) || 0.82) * 100);
+  setPreviewZoom((currentZoom + stepPercent) / 100);
 }
 
 function applyPreviewZoom() {
   var root = document.getElementById(`report-pages-container`);
   if (!root) return;
-  var z = Number(appState.settings.previewZoom) || 0.82;
+  var zoomPercent = Math.round((Number(appState.settings.previewZoom) || 0.82) * 100);
+  zoomPercent = Math.max(50, Math.min(120, zoomPercent));
+  var z = zoomPercent / 100;
+  appState.settings.previewZoom = z;
+  var slider = document.getElementById(`fld-preview-zoom`);
+  var output = document.getElementById(`preview-zoom-value`);
+  if (slider) slider.value = String(zoomPercent);
+  if (output) output.textContent = `${zoomPercent}%`;
   root.style.transform = `scale(${z})`;
   /* Adjust bottom margin so scaled element does not leave dead scroll space */
   var unscaledH = root.scrollHeight || 2260;

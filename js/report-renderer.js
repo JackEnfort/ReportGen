@@ -428,7 +428,7 @@ function renderStaticA4Report() {
   var baseCost = base ? computeAnnualCost(base, cfg) : null;
   var upgCost = upg ? computeAnnualCost(upg, cfg) : null;
 
-  var isApt = mp ? mp.isApartment : (address.toLowerCase().indexOf(`/`) !== -1 || address.toLowerCase().indexOf(`unit`) !== -1);
+  var isApt = mp ? mp.isApartment : cfg.dwellingTypeFallback === `apartment`;
   var hasEaves = mp ? mp.hasDeepEaves : false;
 
   var baseComfort = (base && base.heatingMj !== null && base.coolingMj !== null)

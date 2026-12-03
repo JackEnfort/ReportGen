@@ -127,6 +127,15 @@
           </div>
 
           <div class="field">
+            <label for="fld-dwelling-type-fallback">Dwelling Type (if survey unavailable)</label>
+            <select id="fld-dwelling-type-fallback" onchange="updateSetting('dwellingTypeFallback', this.value)">
+              <option value="house">Standalone house</option>
+              <option value="apartment">Apartment</option>
+            </select>
+            <span class="field-hint">Used only when no Magicplan survey is uploaded; otherwise the survey classification is used.</span>
+          </div>
+
+          <div class="field">
             <label for="fld-average-star-rating">Average Home Benchmark (stars)</label>
             <input type="number" id="fld-average-star-rating" step="0.1" min="0" max="10" value="3.0" onchange="updateSetting('averageHomeStarRating', Number(this.value))">
             <span class="field-hint">Reference rating shown alongside the current home and upgrade target.</span>
@@ -334,10 +343,11 @@
           <span class="preview-title-tag">Live A4 Portrait Preview (210mm × 297mm)</span>
           <span class="preview-sub-note" id="toolbar-page-summary">Awaiting CSV upload · 2 Static A4 Pages</span>
         </div>
-        <div class="zoom-controls" aria-label="Preview Scale">
-          <button type="button" class="btn btn-subtle btn-sm" onclick="setPreviewZoom(0.68)">68%</button>
-          <button type="button" class="btn btn-subtle btn-sm" onclick="setPreviewZoom(0.82)">82%</button>
-          <button type="button" class="btn btn-subtle btn-sm" onclick="setPreviewZoom(1)">100%</button>
+        <div class="zoom-controls" role="group" aria-label="Preview zoom">
+          <button type="button" class="btn btn-subtle btn-sm zoom-step-button" aria-label="Zoom out by 1 percent" title="Zoom out 1%" onclick="adjustPreviewZoom(-1)">−</button>
+          <input type="range" class="zoom-slider" id="fld-preview-zoom" min="50" max="120" step="1" value="82" aria-label="Preview zoom percentage" oninput="setPreviewZoom(Number(this.value) / 100, false)" onchange="persistState()">
+          <button type="button" class="btn btn-subtle btn-sm zoom-step-button" aria-label="Zoom in by 1 percent" title="Zoom in 1%" onclick="adjustPreviewZoom(1)">+</button>
+          <output class="zoom-percent" id="preview-zoom-value" for="fld-preview-zoom">82%</output>
         </div>
       </div>
 
