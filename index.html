@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="charter">
+  <title>Enfort Report Studio — A4 Home Energy &amp; Comfort Summary</title>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/studio.css">
+</head>
+<body>
+  <div class="studio-shell">
+    <!-- ============================================================
+         LEFT PANEL: BACKEND MANAGEMENT SUITE
+         ============================================================ -->
+    <aside class="studio-sidebar" aria-label="Enfort Report Studio Controls">
+      <header class="studio-header">
+        <div class="studio-kicker">Enfort Pty Ltd · Report Studio</div>
+        <h1>Home Energy &amp; Comfort Studio</h1>
+        <p class="lede">Upload Magicplan survey and RapidRate™ Whole of Home CSVs to generate a static, print-ready two-page A4 portrait charter report.</p>
+      </header>
+
+      <nav class="studio-tabs" role="tablist" aria-label="Studio steps">
+        <button type="button" class="studio-tab" id="tab-sources" role="tab" aria-selected="true" aria-controls="panel-sources" tabindex="0" onclick="selectStudioTab('sources')" onkeydown="handleStudioTabKeydown(event, 'sources')">1. Sources</button>
+        <button type="button" class="studio-tab" id="tab-assessment" role="tab" aria-selected="false" aria-controls="panel-assessment" tabindex="-1" onclick="selectStudioTab('assessment')" onkeydown="handleStudioTabKeydown(event, 'assessment')">2. Assessment</button>
+        <button type="button" class="studio-tab" id="tab-content" role="tab" aria-selected="false" aria-controls="panel-content" tabindex="-1" onclick="selectStudioTab('content')" onkeydown="handleStudioTabKeydown(event, 'content')">3. Report Content</button>
+        <button type="button" class="studio-tab" id="tab-appearance" role="tab" aria-selected="false" aria-controls="panel-appearance" tabindex="-1" onclick="selectStudioTab('appearance')" onkeydown="handleStudioTabKeydown(event, 'appearance')">4. Appearance</button>
+        <button type="button" class="studio-tab" id="tab-export" role="tab" aria-selected="false" aria-controls="panel-export" tabindex="-1" onclick="selectStudioTab('export')" onkeydown="handleStudioTabKeydown(event, 'export')">5. Export</button>
+      </nav>
+
+      <div class="sidebar-scroll">
+        <div id="studio-status" class="status-banner" role="status" aria-live="polite"></div>
+
+        <div class="studio-tab-panel" id="panel-sources" role="tabpanel" aria-labelledby="tab-sources">
+          <!-- 1. CSV Upload Zones -->
+          <section class="studio-section" aria-labelledby="sec-uploads">
+          <div class="studio-section-head">
+            <h2 id="sec-uploads">1. Assessment CSV Sources</h2>
+            <span class="step-badge">Required</span>
+          </div>
+
+          <!-- Zone A: Magicplan Survey CSV -->
+          <div class="upload-card" id="dropzone-magicplan">
+            <div class="upload-card-top">
+              <label class="upload-label" for="input-magicplan">Magicplan Survey CSV</label>
+              <span class="upload-status" id="status-magicplan">Awaiting CSV</span>
+            </div>
+            <p class="upload-hint" id="meta-magicplan">Floor areas, construction fabric, glazing, draught vents, and installed HVAC/hot water inventory (<em>*Statistics.csv</em>).</p>
+            <input type="file" id="input-magicplan" class="file-input-hidden" accept=".csv,text/csv" onchange="handleFileSelect(event, 'magicplan')">
+            <div class="upload-actions">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="triggerUpload('input-magicplan')">Choose Magicplan CSV</button>
+              <button type="button" class="btn btn-subtle btn-sm" id="clear-magicplan" onclick="clearCsvSource('magicplan')" style="display:none;">Remove</button>
+            </div>
+          </div>
+
+          <!-- Zone B: Current Home RapidRate CSV -->
+          <div class="upload-card" id="dropzone-baseline">
+            <div class="upload-card-top">
+              <label class="upload-label" for="input-baseline">Current Home RapidRate™ CSV</label>
+              <span class="upload-status" id="status-baseline">Awaiting CSV</span>
+            </div>
+            <p class="upload-hint" id="meta-baseline">RapidRate™ Star Rating, Heating/Cooling MJ/m²/yr, and appliance kWh, gas MJ &amp; CO₂-e emissions.</p>
+            <input type="file" id="input-baseline" class="file-input-hidden" accept=".csv,text/csv" onchange="handleFileSelect(event, 'baseline')">
+            <div class="upload-actions">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="triggerUpload('input-baseline')">Choose Current Home CSV</button>
+              <button type="button" class="btn btn-subtle btn-sm" id="clear-baseline" onclick="clearCsvSource('baseline')" style="display:none;">Remove</button>
+            </div>
+          </div>
+
+          <!-- Zone C: Required Upgraded Home Variation RapidRate CSV -->
+          <div class="upload-card" id="dropzone-upgraded">
+            <div class="upload-card-top">
+              <label class="upload-label" for="input-upgraded">Upgraded Home Variation RapidRate™ CSV</label>
+              <span class="upload-status" id="status-upgraded">Required</span>
+            </div>
+            <p class="upload-hint" id="meta-upgraded">Required post-retrofit RapidRate™ export for the Current Home and Upgraded Home comparison.</p>
+            <input type="file" id="input-upgraded" class="file-input-hidden" accept=".csv,text/csv" required onchange="handleFileSelect(event, 'upgraded')">
+            <div class="upload-actions">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="triggerUpload('input-upgraded')">Choose Upgraded Home CSV</button>
+              <button type="button" class="btn btn-subtle btn-sm" id="clear-upgraded" onclick="clearCsvSource('upgraded')" style="display:none;">Remove</button>
+            </div>
+          </div>
+          </section>
+        </div>
+
+        <div class="studio-tab-panel" id="panel-assessment" role="tabpanel" aria-labelledby="tab-assessment" hidden>
+          <!-- 2. Assessment & Tariff Settings -->
+          <section class="studio-section" aria-labelledby="sec-params">
+          <div class="studio-section-head">
+            <h2 id="sec-params">2. Assessment &amp; Tariff Settings</h2>
+            <span class="step-badge">Live Sync</span>
+          </div>
+
+          <div class="field">
+            <label for="fld-address">Property Address</label>
+            <input type="text" id="fld-address" placeholder="Auto-filled from CSV filename or enter address" oninput="updateSetting('address', this.value)">
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="fld-client">Client / Homeowner</label>
+              <input type="text" id="fld-client" placeholder="e.g. Alex Green" oninput="updateSetting('clientName', this.value)">
+            </div>
+            <div class="field">
+              <label for="fld-assessor">Accredited Assessor</label>
+              <input type="text" id="fld-assessor" placeholder="From Magicplan CSV" oninput="updateSetting('assessor', this.value)">
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="fld-date">Assessment Date</label>
+              <input type="text" id="fld-date" placeholder="YYYY-MM-DD" oninput="updateSetting('assessmentDate', this.value)">
+            </div>
+            <div class="field">
+              <label for="fld-climate">Climate Zone</label>
+              <select id="fld-climate" onchange="updateSetting('climateZone', Number(this.value))">
+                <option value="6">Zone 6 — Mild Temperate (Melbourne)</option>
+                <option value="7">Zone 7 — Cool Temperate (Ballarat / Alpine)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="fld-average-star-rating">Average Home Benchmark (stars)</label>
+            <input type="number" id="fld-average-star-rating" step="0.1" min="0" max="10" value="3.0" onchange="updateSetting('averageHomeStarRating', Number(this.value))">
+            <span class="field-hint">Reference rating shown alongside the current home and upgrade target.</span>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="fld-elec-rate">Electricity Tariff (c/kWh)</label>
+              <input type="number" id="fld-elec-rate" step="0.5" min="5" max="100" value="34.0" oninput="updateSetting('elecRateCents', Number(this.value))">
+            </div>
+            <div class="field">
+              <label for="fld-gas-rate">Natural Gas Tariff (c/MJ)</label>
+              <input type="number" id="fld-gas-rate" step="0.1" min="0.5" max="20" value="4.2" oninput="updateSetting('gasRateCents', Number(this.value))">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="fld-fit-rate">Solar Feed-in Tariff (c/kWh)</label>
+            <input type="number" id="fld-fit-rate" step="0.5" min="0" max="50" value="5.0" oninput="updateSetting('fitRateCents', Number(this.value))">
+          </div>
+          </section>
+        </div>
+
+        <div class="studio-tab-panel" id="panel-content" role="tabpanel" aria-labelledby="tab-content" hidden>
+          <!-- 3. Report Content -->
+          <section class="studio-section" aria-labelledby="sec-copy">
+          <div class="studio-section-head">
+            <h2 id="sec-copy">3. Report Content</h2>
+            <span class="step-badge">Editable</span>
+          </div>
+
+          <div class="field">
+            <label class="checkbox-field" for="fld-show-pathways">
+              <input type="checkbox" id="fld-show-pathways" checked onchange="updateSetting('showPathways', this.checked)">
+              <span>Show Priority Upgrade Pathways</span>
+            </label>
+            <span class="field-hint">Toggle this section in the report preview and export.</span>
+          </div>
+
+          <div class="field">
+            <label class="checkbox-field" for="fld-show-solar-comparison">
+              <input type="checkbox" id="fld-show-solar-comparison" checked onchange="updateSetting('showSolarComparison', this.checked)">
+              <span>Show Solar Generation Comparison</span>
+            </label>
+            <span class="field-hint">Toggle the solar generation section in the report preview and export.</span>
+          </div>
+
+          <div class="field">
+            <label for="fld-appliance-reduction-mode">Appliance Reduction Column</label>
+            <select id="fld-appliance-reduction-mode" onchange="updateSetting('applianceReductionMode', this.value)">
+              <option value="percentage">Percentage</option>
+              <option value="dollars">Dollar difference</option>
+            </select>
+            <span class="field-hint">Choose whether the appliance table shows percentage or dollar reductions.</span>
+          </div>
+
+          <div class="field">
+            <label class="checkbox-field" for="fld-show-appliance-cost-pies">
+              <input type="checkbox" id="fld-show-appliance-cost-pies" checked onchange="updateSetting('showApplianceCostPies', this.checked)">
+              <span>Show Appliance Cost Pie Charts</span>
+            </label>
+            <span class="field-hint">Toggle the two pie charts and their legend; the appliance table remains visible.</span>
+          </div>
+
+          <div class="field">
+            <label for="copy-rating-heading">Star Rating Heading</label>
+            <input type="text" id="copy-rating-heading" maxlength="60" oninput="updateCopy('ratingHeading', this.value)">
+          </div>
+          <div class="field">
+            <label for="copy-upgraded-home-context">Upgraded Home Rating Note</label>
+            <textarea id="copy-upgraded-home-context" maxlength="100" rows="2" oninput="updateCopy('upgradedHomeContext', this.value)"></textarea>
+            <span class="field-hint">Shown in the callout beside the Upgraded Home rating.</span>
+          </div>
+          <div class="field">
+            <label for="copy-comfort-heading">Comfort Section Heading</label>
+            <input type="text" id="copy-comfort-heading" maxlength="60" oninput="updateCopy('comfortHeading', this.value)">
+          </div>
+          <div class="field">
+            <label for="copy-pathways-heading">Upgrade Pathways Heading</label>
+            <input type="text" id="copy-pathways-heading" maxlength="60" oninput="updateCopy('pathwaysHeading', this.value)">
+          </div>
+
+          <div class="field">
+            <label for="copy-pathway1-title">Pathway 1 Heading</label>
+            <input type="text" id="copy-pathway1-title" maxlength="42" oninput="updateCopy('pathway1Title', this.value)">
+          </div>
+          <div class="field">
+            <label for="copy-pathway1-text">Pathway 1 Description</label>
+            <textarea id="copy-pathway1-text" maxlength="180" oninput="updateCopy('pathway1Text', this.value)"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="copy-pathway2-title">Pathway 2 Heading</label>
+            <input type="text" id="copy-pathway2-title" maxlength="42" oninput="updateCopy('pathway2Title', this.value)">
+          </div>
+          <div class="field">
+            <label for="copy-pathway2-text">Pathway 2 Description</label>
+            <textarea id="copy-pathway2-text" maxlength="180" oninput="updateCopy('pathway2Text', this.value)"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="copy-pathway3-title">Pathway 3 Heading</label>
+            <input type="text" id="copy-pathway3-title" maxlength="42" oninput="updateCopy('pathway3Title', this.value)">
+          </div>
+          <div class="field">
+            <label for="copy-pathway3-text">Pathway 3 Description</label>
+            <textarea id="copy-pathway3-text" maxlength="180" oninput="updateCopy('pathway3Text', this.value)"></textarea>
+          </div>
+          </section>
+        </div>
+
+        <div class="studio-tab-panel" id="panel-appearance" role="tabpanel" aria-labelledby="tab-appearance" hidden>
+          <!-- 4. Report Appearance -->
+          <section class="studio-section" aria-labelledby="sec-appearance">
+            <div class="studio-section-head">
+              <h2 id="sec-appearance">4. Report Colours &amp; Fonts</h2>
+              <span class="step-badge">Live Preview</span>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="fld-primary-color">Header Colour</label>
+                <input type="color" id="fld-primary-color" value="#14213d" onchange="updateSetting('primaryColor', this.value)">
+              </div>
+              <div class="field">
+                <label for="fld-page-color">Page Background</label>
+                <input type="color" id="fld-page-color" value="#f7f4ec" onchange="updateSetting('pageColor', this.value)">
+              </div>
+            </div>
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="fld-baseline-color">Current Home Accent</label>
+                <input type="color" id="fld-baseline-color" value="#b84233" onchange="updateSetting('baselineColor', this.value)">
+              </div>
+              <div class="field">
+                <label for="fld-upgrade-color">Upgraded Home Accent</label>
+                <input type="color" id="fld-upgrade-color" value="#0d6e6e" onchange="updateSetting('upgradeColor', this.value)">
+              </div>
+            </div>
+            <div class="field">
+              <label for="fld-headline-font">Heading Font</label>
+              <select id="fld-headline-font" onchange="updateSetting('headlineFont', this.value)">
+                <option value="libre-caslon">Libre Caslon Text</option>
+                <option value="georgia">Georgia</option>
+                <option value="arial">Arial</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fld-body-font">Body &amp; Label Font</label>
+              <select id="fld-body-font" onchange="updateSetting('bodyFont', this.value)">
+                <option value="inter">Inter</option>
+                <option value="arial">Arial</option>
+                <option value="system">System UI</option>
+              </select>
+            </div>
+            <p class="field-hint">Appearance changes update the preview and are included in exported reports. Reset All restores the default palette and fonts.</p>
+          </section>
+        </div>
+
+        <div class="studio-tab-panel" id="panel-export" role="tabpanel" aria-labelledby="tab-export" hidden>
+          <!-- 5. Google Drive Sync & Export -->
+          <section class="studio-section" aria-labelledby="sec-export">
+          <div class="studio-section-head">
+            <h2 id="sec-export">5. Google Drive Sync &amp; Export</h2>
+            <span class="step-badge">Static A4</span>
+          </div>
+
+          <div class="drive-box">
+            <div class="field">
+              <label for="fld-drive-folder">Google Drive Target Folder / Path</label>
+              <input type="text" id="fld-drive-folder" value="Enfort Audits / 2026 / Client Reports" oninput="updateSetting('driveFolder', this.value)">
+            </div>
+
+            <div class="action-stack">
+              <button type="button" class="btn btn-primary" id="btn-print" onclick="printReport()">
+                Print / Save PDF (A4 Portrait · 2 Pages)
+              </button>
+              <div class="action-row-2">
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-export-html" onclick="exportStaticHtml()">
+                  Export Static HTML
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-drive-sync" onclick="syncDrivePackage()">
+                  Prepare Drive Package
+                </button>
+              </div>
+              <button type="button" class="btn btn-danger-outline btn-sm" id="btn-reset" onclick="resetStudio(this)">
+                Reset All Uploaded Data
+              </button>
+            </div>
+            <p class="upload-hint" style="margin:0;">
+              Exported HTML contains zero scripts, zero interactive controls, and fixed A4 portrait page breaks ready for Google Drive archiving or direct PDF printing.
+            </p>
+          </div>
+          </section>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ============================================================
+         RIGHT PANEL: LIVE STATIC A4 PORTRAIT PREVIEW
+         ============================================================ -->
+    <main class="preview-workspace" aria-label="Live A4 Portrait Report Preview">
+      <div class="preview-toolbar">
+        <div class="preview-toolbar-meta">
+          <span class="preview-title-tag">Live A4 Portrait Preview (210mm × 297mm)</span>
+          <span class="preview-sub-note" id="toolbar-page-summary">Awaiting CSV upload · 2 Static A4 Pages</span>
+        </div>
+        <div class="zoom-controls" aria-label="Preview Scale">
+          <button type="button" class="btn btn-subtle btn-sm" onclick="setPreviewZoom(0.68)">68%</button>
+          <button type="button" class="btn btn-subtle btn-sm" onclick="setPreviewZoom(0.82)">82%</button>
+          <button type="button" class="btn btn-subtle btn-sm" onclick="setPreviewZoom(1)">100%</button>
+        </div>
+      </div>
+
+      <div class="preview-canvas">
+        <div id="report-pages-container" class="a4-document-root">
+          <!-- Rendered cleanly by JS into exactly 2 static A4 portrait pages -->
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+  <script src="js/state.js"></script>
+  <script src="js/comfort.js"></script>
+  <script src="js/csv-parsers.js"></script>
+  <script src="js/brand-assets.js"></script>
+  <script src="js/report-utils.js"></script>
+  <script src="js/report-renderer.js"></script>
+  <script src="js/studio-view.js"></script>
+  <script src="js/studio-controls.js"></script>
+  <script src="js/static-export.js"></script>
+  <script src="js/studio-lifecycle.js"></script>
+</body>
+</html>
