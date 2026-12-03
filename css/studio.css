@@ -149,6 +149,41 @@
       margin-bottom: var(--space-xs);
     }
 
+    .studio-version-code {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin: 0 0 var(--space-sm);
+      padding: var(--space-xs) 0;
+      border-top: 1px solid rgba(217, 197, 157, 0.35);
+      border-bottom: 1px solid rgba(217, 197, 157, 0.35);
+    }
+
+    .studio-version-label {
+      color: var(--on-navy-brass);
+      font-family: var(--font-label);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .studio-version-value {
+      display: block;
+      width: 7rem;
+      min-width: 0;
+      padding: 0.3rem 0.5rem;
+      border: 1px solid rgba(217, 197, 157, 0.5);
+      border-radius: var(--rounded);
+      background-color: rgba(255, 255, 255, 0.08);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-align: right;
+    }
+
     .studio-header h1 {
       font-family: var(--font-headline);
       font-weight: 400;

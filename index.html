@@ -17,6 +17,10 @@
     <aside class="studio-sidebar" aria-label="Enfort Report Studio Controls">
       <header class="studio-header">
         <div class="studio-kicker">Enfort Pty Ltd · Report Studio</div>
+        <div class="studio-version-code">
+          <span class="studio-version-label">Editor version</span>
+          <output class="studio-version-value" id="studio-version-code" aria-label="Editor version code"></output>
+        </div>
         <h1>Home Energy &amp; Comfort Studio</h1>
         <p class="lede">Upload Magicplan survey and RapidRate™ Whole of Home CSVs to generate a static, print-ready two-page A4 portrait charter report.</p>
       </header>
@@ -346,6 +350,7 @@
   </div>
 
   <api-shim></api-shim>
+  <script src="js/editor-version.js"></script>
   <script src="js/state.js"></script>
   <script src="js/comfort.js"></script>
   <script src="js/csv-parsers.js"></script>

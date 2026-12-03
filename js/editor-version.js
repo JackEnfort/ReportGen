@@ -1,0 +1,1 @@
+var EDITOR_VERSION_CODE = `v0.0.5`;

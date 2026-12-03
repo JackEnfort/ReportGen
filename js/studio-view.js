@@ -165,6 +165,8 @@ function updateSidebarStatus() {
 
 function syncInputsFromState() {
   var appearance = normalizeAppearanceSettings(appState.settings);
+  var versionCode = document.getElementById(`studio-version-code`);
+  if (versionCode) versionCode.textContent = EDITOR_VERSION_CODE;
   var map = {
     'fld-address': appState.settings.address,
     'fld-client': appState.settings.clientName,

@@ -112,7 +112,7 @@ async function initStudio() {
         if (saved.upgraded !== undefined) appState.upgraded = saved.upgraded;
         if (saved.settings) {
           for (var sk in saved.settings) {
-            if (Object.prototype.hasOwnProperty.call(saved.settings, sk)) {
+            if (sk !== `editorVersionCode` && Object.prototype.hasOwnProperty.call(saved.settings, sk)) {
               appState.settings[sk] = saved.settings[sk];
             }
           }
