@@ -44,6 +44,7 @@ var appState = {
     pageColor: DEFAULT_APPEARANCE.pageColor,
     baselineColor: DEFAULT_APPEARANCE.baselineColor,
     upgradeColor: DEFAULT_APPEARANCE.upgradeColor,
+    starRatingScale: `linear`,
     headlineFont: DEFAULT_APPEARANCE.headlineFont,
     bodyFont: DEFAULT_APPEARANCE.bodyFont,
     showPathways: true,

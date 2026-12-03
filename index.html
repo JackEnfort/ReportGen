@@ -201,6 +201,15 @@
           </div>
 
           <div class="field">
+            <label for="fld-star-rating-scale">Star Rating Scale</label>
+            <select id="fld-star-rating-scale" onchange="updateSetting('starRatingScale', this.value)">
+              <option value="linear">Linear (0–10)</option>
+              <option value="compressed">Compress ratings above 7</option>
+            </select>
+            <span class="field-hint">Compressed mode keeps the full 0–10 width by expanding 0–7 and tightening 7–10.</span>
+          </div>
+
+          <div class="field">
             <label for="copy-rating-heading">Star Rating Heading</label>
             <input type="text" id="copy-rating-heading" maxlength="60" oninput="updateCopy('ratingHeading', this.value)">
           </div>

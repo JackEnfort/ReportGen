@@ -189,6 +189,7 @@ function syncInputsFromState() {
     'fld-page-color': appearance.pageColor,
     'fld-baseline-color': appearance.baselineColor,
     'fld-upgrade-color': appearance.upgradeColor,
+    'fld-star-rating-scale': appState.settings.starRatingScale === `compressed` ? `compressed` : `linear`,
     'fld-headline-font': appearance.headlineFont,
     'fld-body-font': appearance.bodyFont,
     'copy-rating-heading': appState.copy.ratingHeading,

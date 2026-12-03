@@ -113,6 +113,7 @@ function getStarRatingBand(stars) {
 
 function buildStarRatingSvg(rapidData, average, home) {
   var w = 400;
+  var compressHighRatings = appState.settings.starRatingScale === `compressed`;
   var h = 58;
   var padL = 22;
   var padR = 22;
@@ -120,31 +121,56 @@ function buildStarRatingSvg(rapidData, average, home) {
   var trackY = 21;
   var isUpgraded = home === `upgraded-home`;
   var homeLabel = isUpgraded ? `Upgraded Home` : `Current Home`;
+  var compressedOffsets = [0, 0.0388, 0.073, 0.1118];
+  var compressedScaleEnd = 0.7 + compressedOffsets[3];
   var rating = rapidData && rapidData.starRating !== null && isFinite(Number(rapidData.starRating))
     ? Math.max(0, Math.min(10, Number(rapidData.starRating)))
     : null;
 
   function xPos(stars) {
     var clamped = Math.max(0, Math.min(10, stars));
+    if (compressHighRatings) {
+      if (clamped <= 7) {
+        return padL + ((clamped / 10) / compressedScaleEnd) * trackW;
+      }
+      var highRating = clamped - 7;
+      var wholeStars = Math.floor(highRating);
+      var fraction = highRating - wholeStars;
+      var startOffset = compressedOffsets[wholeStars];
+      var endOffset = compressedOffsets[Math.min(wholeStars + 1, 3)];
+      var compressedPosition = 0.7 + startOffset + ((endOffset - startOffset) * fraction);
+      return padL + (compressedPosition / compressedScaleEnd) * trackW;
+    }
     return padL + (clamped / 10) * trackW;
   }
 
   var x6 = xPos(6.0);
+  var x7 = xPos(7.0);
+  var x10 = xPos(10.0);
   var avgX = xPos(average);
-  var svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="${homeLabel} 10-star rating with average-home and new-home markers">`;
+  var scaleDescription = compressHighRatings ? `; ratings above 7 are compressed` : ``;
+  var unavailablePatternId = `unattainable-stars-${home}`;
+  var svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="${homeLabel} 10-star rating with average-home and new-home markers; ratings from 8 to 10 are shown as unattainable${scaleDescription}">`;
+  svg += `<defs><pattern id="${unavailablePatternId}" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="var(--report-track-alt)"/><path d="M-1 1L1 -1M0 5L5 0M4 6L6 4" stroke="#8c929a" stroke-width="0.7" opacity="0.65"/></pattern></defs>`;
+  svg += `<rect x="${padL}" y="${trackY - 9}" width="${trackW}" height="18" fill="var(--report-track)"/>`;
   for (var band = 0; band < STAR_RATING_BANDS.length; band++) {
     var segment = STAR_RATING_BANDS[band];
     var segmentX = xPos(segment.start);
     var segmentWidth = xPos(segment.end) - segmentX;
     svg += `<rect x="${segmentX}" y="${trackY - 9}" width="${segmentWidth}" height="18" fill="${band % 2 ? `var(--report-track-alt)` : `var(--report-track)`}"/>`;
   }
+  svg += `<rect x="${x7}" y="${trackY - 9}" width="${x10 - x7}" height="18" fill="url(#${unavailablePatternId})"/>`;
   svg += `<rect x="${padL}" y="${trackY - 9}" width="${trackW}" height="18" fill="none" stroke="var(--report-rule)" stroke-width="1.5"/>`;
   svg += `<line x1="${x6}" y1="${trackY - 12}" x2="${x6}" y2="${trackY + 14}" stroke="var(--report-rule)" stroke-width="1.5" stroke-dasharray="4,3"/>`;
+  svg += `<line x1="${x7}" y1="${trackY - 11}" x2="${x7}" y2="${trackY + 14}" stroke="#8c929a" stroke-width="1.5" stroke-dasharray="2,2"/>`;
 
   for (var s = 0; s <= 10; s++) {
     var tx = xPos(s);
-    svg += `<line x1="${tx}" y1="${trackY + 9}" x2="${tx}" y2="${trackY + 14}" stroke="var(--on-surface-variant)" stroke-width="1"/>`;
-    svg += `<text x="${tx}" y="${trackY + 29}" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" fill="var(--on-surface-variant)">${s}★</text>`;
+    var isUnavailableRating = s >= 8;
+    var tickFontSize = compressHighRatings && isUnavailableRating ? 9.5 : 12;
+    var tickColor = isUnavailableRating ? `#8c929a` : `var(--on-surface-variant)`;
+    svg += `<line x1="${tx}" y1="${trackY + 9}" x2="${tx}" y2="${trackY + 14}" stroke="${tickColor}" stroke-width="1"/>`;
+    svg += `<text x="${tx}" y="${trackY + 29}" text-anchor="middle" font-family="Inter, sans-serif" font-size="${tickFontSize}" fill="${tickColor}">${s}★</text>`;
   }
   if (rating !== null) {
     var markerX = xPos(rating);

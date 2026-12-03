@@ -18,6 +18,10 @@ function buildCurrentRatingSummaryHtml(baseline, upgraded, average) {
       <div class="rating-quality-status">${status}</div>
     </div>`;
   }
+  var compressedScaleNote = appState.settings.starRatingScale === `compressed`
+    ? `<span>Ratings above 7 are compressed</span>`
+    : ``;
+  var unattainableScaleNote = `<span>8–10 stars shown as unattainable</span>`;
   return `<div class="rating-summary-row">
     ${buildHomeSummary(baseline, `current-home`)}
     ${buildHomeSummary(upgraded, `upgraded-home`)}
@@ -27,9 +31,11 @@ function buildCurrentRatingSummaryHtml(baseline, upgraded, average) {
     </div>
     <div class="rating-hero-footer">
       <div class="rating-comparison-label">${escapeHtml(appState.copy.ratingHeading)} · 0–10 Stars</div>
-      <div class="rating-legend" aria-label="Star-rating benchmark markers">
+      <div class="rating-legend" aria-label="Star-rating scale and benchmark markers">
         <span><i class="legend-average"></i>Average home · ${Number(average).toFixed(1)}★</span>
         <span><i class="legend-new-home"></i>New home · 6★</span>
+        ${compressedScaleNote}
+        ${unattainableScaleNote}
       </div>
     </div>
   </div>`;
